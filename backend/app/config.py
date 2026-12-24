@@ -103,6 +103,10 @@ class Settings(BaseSettings):
                 "Using the published development secret key: file links can be forged by anyone who has read the "
                 "source. Set ST_SECRET_KEY before exposing this instance to other people."
             )
+        if os.environ.get("VERCEL") and self.secret_key == DEV_SECRET:
+            # Preview deployments are reachable over the internet too. Without this they would start with
+            # the published secret whenever the ST_ variables are missing from that environment.
+            raise ValueError("ST_SECRET_KEY must be set on every hosted deployment, previews included")
         if self.environment == "production":
             if self.secret_key == DEV_SECRET or len(self.secret_key) < 32:
                 raise ValueError("ST_SECRET_KEY must be set to a random value of at least 32 characters")

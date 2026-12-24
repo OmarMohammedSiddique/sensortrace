@@ -503,6 +503,18 @@ def test_platform_connection_variables_are_accepted(monkeypatch):
     assert s.redis_url == "rediss://default:x@host:6379" and s.internal_base_url == "https://sensortrace.example.app"
 
 
+def test_hosted_deployments_refuse_the_published_secret(monkeypatch):
+    """A preview without its own ST_ variables must not start with the secret printed in the source."""
+    import pytest
+
+    from app.config import DEV_SECRET, Settings
+
+    monkeypatch.setenv("VERCEL", "1")
+    with pytest.raises(ValueError, match="ST_SECRET_KEY"):
+        Settings(environment="development", secret_key=DEV_SECRET)
+    assert Settings(environment="development", secret_key="x" * 40).secret_key == "x" * 40
+
+
 def test_bucket_creation_tolerates_a_concurrent_creator():
     """Services that start together race to create the buckets; the loser must not crash."""
     from botocore.exceptions import ClientError

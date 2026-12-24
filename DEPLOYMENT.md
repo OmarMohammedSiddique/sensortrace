@@ -83,7 +83,7 @@ list and defaults).
 | Variable | Purpose | Production |
 |---|---|---|
 | `ST_ENVIRONMENT` | `development` or `production` | `production` |
-| `ST_SECRET_KEY` | Signs file-access tokens | Required, random, at least 32 characters |
+| `ST_SECRET_KEY` | Signs file-access tokens | Required, random, at least 32 characters. Vercel previews need their own value too |
 | `ST_COOKIE_SECURE` | Send the session cookie over HTTPS only | `true` (the API refuses to start otherwise) |
 | `ST_DATABASE_URL` | PostgreSQL connection | Set by Compose |
 | `ST_REDIS_URL` | Redis connection | Set by Compose |
